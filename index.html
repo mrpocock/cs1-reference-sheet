@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS1 Interactive HTML & CSS Reference Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #263349;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --warn: #fb7185;
+    --code-bg: #0b1120;
+    --success: #34d399;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Header & Search */
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    max-width: 1150px;
+    margin: 0 auto 14px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title-group h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group p {
+    margin: 2px 0 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box .material-icons {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  /* Tabs */
+  .tabs {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent-dark);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1150px;
+    margin: 20px auto;
+    padding: 0 20px 80px 20px;
+  }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+  body.searching .section-panel { display: block; }
+  body.searching .section-banner { display: block; }
+
+  .section-banner {
+    display: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 24px 0 10px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .badge {
+    font-size: 0.7rem;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+  .rule-alert {
+    background: rgba(251, 113, 133, 0.12);
+    border-left: 3px solid var(--warn);
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    color: #fecdd3;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Code Blocks (Single & Multi-Item) */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px;
+    position: relative;
+  }
+  .code-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .copy-btn {
+    background: var(--accent-dark);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: var(--accent); color: #0f172a; }
+  pre {
+    margin: 0;
+    font-family: "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #e2e8f0;
+  }
+
+  /* Individual Item List Inside Code Block */
+  .code-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .code-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid #1e293b;
+    padding: 6px 9px;
+    border-radius: 6px;
+  }
+  .code-row:hover {
+    border-color: #334155;
+    background: rgba(30, 41, 59, 0.85);
+  }
+  .code-row-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .code-row-note {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .example-block {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px dashed #475569;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .example-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--warn);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .example-block pre {
+    color: #fda4af;
+    user-select: all;
+  }
+
+  /* Live Preview Boxes */
+  .live-demo {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 2px;
+  }
+  .live-demo-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #64748b;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Demo Specific Styles */
+  .demo-hover-h1 {
+    background-color: blue;
+    color: white;
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 1.1rem;
+    transition: 0.2s;
+    cursor: pointer;
+  }
+  .demo-hover-h1:hover {
+    background-color: black;
+    color: blue;
+  }
+  .demo-btn {
+    background-color: red;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    padding: 8px 16px;
+    font-weight: bold;
+    border: none;
+  }
+
+  /* Colors & Fonts Grid */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .swatch:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .swatch-color { height: 38px; width: 100%; }
+  .swatch-name {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .font-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .font-card:hover { border-color: var(--accent); }
+
+  /* Vocab Table */
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .vocab-table th, .vocab-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .vocab-table th {
+    background: #162032;
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+  .vocab-term { font-weight: 700; color: #fff; }
+  .vocab-ex code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #93c5fd;
+    font-size: 0.8rem;
+  }
+
+  /* Shortcuts Banner */
+  .shortcuts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .shortcut-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  kbd {
+    background: var(--code-bg);
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: monospace;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* Resource Links */
+  .resource-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .res-link {
+    background: var(--code-bg);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+  }
+  .res-link:hover { border-color: var(--accent); }
+
+  /* Floating Sandbox Drawer */
+  .sandbox-toggle {
+    position: fixed;
+    bottom: 16px;
+    right: 20px;
+    background: var(--accent-dark);
+    color: white;
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sandbox-drawer {
+    position: fixed;
+    bottom: 65px;
+    right: 20px;
+    width: min(680px, calc(100vw - 40px));
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sandbox-drawer.open { display: flex; }
+  .sandbox-head {
+    background: #162032;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .sandbox-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 240px;
+  }
+  .sandbox-body textarea {
+    background: var(--code-bg);
+    color: #e2e8f0;
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 10px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    resize: none;
+    outline: none;
+  }
+  .sandbox-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+  }
+  @media (max-width: 600px) {
+    .sandbox-body { grid-template-columns: 1fr; height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-group">
+      <h1><span class="material-icons">code</span> CS1 Interactive Reference Sheet</h1>
+      <p>Click <strong>Copy</strong> next to any individual tag or property to grab clean starter code.</p>
+    </div>
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input type="text" id="searchInput" placeholder="Search tags, CSS, colors, vocab (e.g. border, h1, hover)..." onkeyup="filterAll()">
+    </div>
+  </div>
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" onclick="switchTab('sec1', this)">Section 1: HTML</button>
+    <button class="tab-btn" onclick="switchTab('sec2', this)">Section 2: Core CSS</button>
+    <button class="tab-btn" onclick="switchTab('sec3', this)">Section 3: Advanced CSS</button>
+    <button class="tab-btn" onclick="switchTab('colorsFonts', this)">Colors &amp; Fonts</button>
+    <button class="tab-btn" onclick="switchTab('vocab', this)">Vocab &amp; Shortcuts</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== SECTION 1: HTML ==================== -->
+  <section id="sec1" class="section-panel active">
+    <div class="section-banner">Section 1: HTML Basics</div>
+    <div class="shortcuts-bar">
+      <div class="shortcut-pill">Select All Code: <kbd>Ctrl</kbd> + <kbd>A</kbd></div>
+      <div class="shortcut-pill">Indent Code: <kbd>Shift</kbd> + <kbd>Tab</kbd></div>
+      <div class="shortcut-pill">Free Images:
+        <a class="res-link" href="https://freeimages.com" target="_blank">freeimages.com</a>
+        <a class="res-link" href="https://unsplash.com" target="_blank">unsplash.com</a>
+        <a class="res-link" href="https://pexels.com" target="_blank">pexels.com</a>
+        <a class="res-link" href="https://lifeofpix.com" target="_blank">lifeofpix.com</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Headings (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Headings</h3>
+          <span class="badge">&lt;h1&gt; – &lt;h6&gt;</span>
+        </div>
+        <p class="desc">Used to create titles or section headers on a webpage. <code>&lt;h1&gt;</code> is the largest, and <code>&lt;h6&gt;</code> is the smallest.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Heading Tags</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h1&gt;&lt;/h1&gt;</pre><span class="code-row-note">Largest heading</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h2&gt;&lt;/h2&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h3&gt;&lt;/h3&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h4&gt;&lt;/h4&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h5&gt;&lt;/h5&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;h6&gt;&lt;/h6&gt;</pre><span class="code-row-note">Smallest heading</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;h1&gt;Hello&lt;/h1&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Structure -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Structure (Page Boilerplate)</h3>
+          <span class="badge">Layout</span>
+        </div>
+        <p class="desc">Refers to how HTML elements are organized to form the layout of a webpage.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Full Page Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;&lt;/title&gt;
+    &lt;link rel="stylesheet" type="text/CSS" href="index.css"&gt;
+    &lt;link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Paragraphs (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Paragraphs &amp; Text Formatting</h3>
+          <span class="badge">&lt;p&gt;</span>
+        </div>
+        <p class="desc">Adds blocks of text using <code>&lt;p&gt;</code>, or formats inline text.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Text Tags</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>&lt;p&gt;&lt;/p&gt;</pre><span class="code-row-note">Paragraph block</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;strong&gt;&lt;/strong&gt;</pre><span class="code-row-note">Makes text <strong>bold</strong></span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;em&gt;&lt;/em&gt;</pre><span class="code-row-note">Makes text <em>italicized</em></span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;u&gt;&lt;/u&gt;</pre><span class="code-row-note">Makes text <u>underlined</u></span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;p&gt;This is a paragraph&lt;/p&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Breaks & Dividers (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Breaks and Dividers</h3>
+          <span class="badge">&lt;br&gt; &amp; &lt;hr&gt;</span>
+        </div>
+        <p class="desc"><code>&lt;br&gt;</code> creates a single line break. <code>&lt;hr&gt;</code> adds a horizontal line to divide sections of a page.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Break / Divider Tags</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>&lt;br&gt;</pre><span class="code-row-note">Single line break</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>&lt;hr&gt;</pre><span class="code-row-note">Horizontal divider line</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;h4 style="background-color:red;"&gt;Hello&lt;/h4&gt;
+&lt;hr&gt;
+&lt;p&gt;This is a paragraph&lt;/p&gt;
+&lt;h1&gt;Hello&lt;/h1&gt;
+&lt;br&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Lists (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Ordered &amp; Unordered Lists</h3>
+          <span class="badge">&lt;ol&gt; &lt;ul&gt; &lt;li&gt;</span>
+        </div>
+        <p class="desc"><code>&lt;ol&gt;</code> creates a numbered list. <code>&lt;ul&gt;</code> creates a bulleted list. Each item uses <code>&lt;li&gt;</code>.</p>
+        <div class="rule-alert"><strong>RULE:</strong> YOU HAVE TO HAVE BOTH &lt;OL&gt;/&lt;UL&gt; AND THE &lt;LI&gt; TAGS!!</div>
+        <div class="code-block">
+          <div class="code-label"><span>Individual List Templates</span></div>
+          <div class="code-list">
+            <div class="code-row">
+              <div class="code-row-left">
+                <span class="code-row-note">Ordered (Numbered) List</span>
+                <pre>&lt;ol&gt;
+  &lt;li&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;</pre>
+              </div>
+              <button class="copy-btn" onclick="copyRow(this)">Copy &lt;ol&gt;</button>
+            </div>
+            <div class="code-row">
+              <div class="code-row-left">
+                <span class="code-row-note">Unordered (Bulleted) List</span>
+                <pre>&lt;ul&gt;
+  &lt;li&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+              </div>
+              <button class="copy-btn" onclick="copyRow(this)">Copy &lt;ul&gt;</button>
+            </div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;ol&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+  &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ol&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Anchor Links -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Anchor (Links)</h3>
+          <span class="badge">&lt;a&gt;</span>
+        </div>
+        <p class="desc">Creates clickable links using the <code>&lt;a&gt;</code> tag to connect to another section, page, or website.</p>
+        <div class="rule-alert"><strong>RULE:</strong> YOU HAVE TO HAVE TEXT BETWEEN THE TAGS!!</div>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>&lt;a href="" target="_blank"&gt;&lt;/a&gt;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;a href="https://www.nike.com" target="_blank"&gt;Click here for more&lt;/a&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Button</h3>
+          <span class="badge">&lt;button&gt;</span>
+        </div>
+        <p class="desc">Adds a clickable button to a webpage using the <code>&lt;button&gt;</code> tag for actions or navigation.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>&lt;button onclick="alert('')"&gt;&lt;/button&gt;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;button onclick="alert('Hello')"&gt;Click me&lt;/button&gt;</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview — Click to Test</span>
+          <button onclick="alert('Hello')" style="padding: 6px 12px; cursor: pointer;">Click me</button>
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Images</h3>
+          <span class="badge">&lt;img&gt;</span>
+        </div>
+        <p class="desc">Displays pictures using a source file (.jpg, .png). <strong>Process:</strong> Right-click image &rarr; <em>Copy Image Address</em> &rarr; Paste in <code>src=""</code>.</p>
+        <div class="rule-alert"><strong>RULE:</strong> MAKE SURE TO PUT TEXT IN THE alt=""!!</div>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>&lt;img src="" alt="" width="250px"&gt;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;img src="image.jpeg" alt="description" width="200px"&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Videos -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Videos (YouTube Embed)</h3>
+          <span class="badge">&lt;iframe&gt;</span>
+        </div>
+        <p class="desc">Embeds a video using the <code>&lt;iframe&gt;</code> tag, allowing playback directly on the webpage.</p>
+        <ol class="desc" style="padding-left: 20px; margin: 0;">
+          <li>Find the video on YouTube</li>
+          <li>Click <strong>"Share"</strong> beneath the video</li>
+          <li>Click <strong>"Embed"</strong> (provides predefined <code>&lt;iframe&gt;</code> width/height code)</li>
+          <li>Click <strong>"COPY"</strong> and paste into your <code>.html</code> file</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: CORE CSS ==================== -->
+  <section id="sec2" class="section-panel">
+    <div class="section-banner">Section 2: Core CSS</div>
+    <div class="grid">
+      <!-- Linking files (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Linking Files</h3>
+          <span class="badge">&lt;head&gt;</span>
+        </div>
+        <p class="desc">Connects your external <code>index.css</code> stylesheet and Google Material Icons inside the <code>&lt;head&gt;</code> tag.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Link Tags</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><span class="code-row-note">Link CSS File</span><pre>&lt;link rel="stylesheet" type="text/CSS" href="index.css"&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><span class="code-row-note">Link Google Icons</span><pre>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base CSS Styles (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Base CSS Styles</h3>
+          <span class="badge">Properties</span>
+        </div>
+        <p class="desc">Core styling properties for text, fonts, backgrounds, and alignment.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual CSS Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>color: ;</pre><span class="code-row-note">Text color</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>font-family: ;</pre><span class="code-row-note">Font style</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>font-size: ;</pre><span class="code-row-note">Text size (px)</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>background-color: ;</pre><span class="code-row-note">Background color</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>text-align: ;</pre><span class="code-row-note">left, center, right</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>background-image: url('');</pre><span class="code-row-note">Background image link</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text & Box Shadow (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Text Shadow &amp; Box Shadow</h3>
+          <span class="badge">Shadows</span>
+        </div>
+        <p class="desc"><code>text-shadow</code> puts a shadow behind text. <code>box-shadow</code> puts a shadow behind the entire element. Order: <code>horizontal | vertical | blur | color</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Shadow Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>text-shadow: px px px ;</pre><span class="code-row-note">Shadow behind text</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>box-shadow: px px px ;</pre><span class="code-row-note">Shadow behind box/element</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>p {
+  text-shadow: 5px 2px 5px orange;
+  box-shadow: 5px -5px 10px purple;
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview</span>
+          <p style="text-shadow: 5px 2px 5px orange; box-shadow: 5px -5px 10px purple; padding: 8px; margin: 0; font-weight: bold;">Shadow Example Paragraph</p>
+        </div>
+      </div>
+
+      <!-- Rounded Corners (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Rounded Corners</h3>
+          <span class="badge">border-radius</span>
+        </div>
+        <p class="desc">Rounds the corners of any element. 4-value order: <code>top-left | top-right | bottom-right | bottom-left</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Corner Options</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>border-radius: px;</pre><span class="code-row-note">All 4 corners equal</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>border-radius: px px px px;</pre><span class="code-row-note">Each corner separately</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>h1 {
+  background-color: red;
+  border-radius: 10px;
+}
+a {
+  background-color: lightblue;
+  border-radius: 2px 2px 5px 5px;
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview</span>
+          <div style="background-color: red; color: white; border-radius: 10px; padding: 6px 12px; font-weight: bold; display: inline-block;">border-radius: 10px</div>
+        </div>
+      </div>
+
+      <!-- Color Gradient (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Color Gradient</h3>
+          <span class="badge">Gradients</span>
+        </div>
+        <p class="desc"><strong>Directions:</strong> <code>to right</code>, <code>to left</code>, <code>to top</code>, <code>to bottom</code>, <code>to top right</code>, <code>to bottom right</code>, <code>to top left</code>, <code>to bottom left</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Gradient Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>background-image: radial-gradient(color, color);</pre><span class="code-row-note">Circular gradient</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>background-image: linear-gradient(direction, color, color);</pre><span class="code-row-note">Directional gradient</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>background-repeat: no-repeat;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>background-attachment: fixed;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>body {
+  background-image: radial-gradient(black, blue, white);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+h1 {
+  background-image: linear-gradient(to left, blue, black, white);
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview</span>
+          <div style="background-image: linear-gradient(to left, blue, black, white); color: white; padding: 8px 12px; font-weight: bold; border-radius: 4px; text-shadow: 1px 1px 2px black;">Linear Gradient (to left)</div>
+        </div>
+      </div>
+
+      <!-- Comments & Classes (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Comments &amp; Classes</h3>
+          <span class="badge">Shortcut: Ctrl + ?</span>
+        </div>
+        <p class="desc"><strong>Comments</strong> are notes that don't run. <strong>Classes</strong> name an HTML tag so it can have unique styling (uses a period <code>.</code> in CSS).</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Comment &amp; Class Snippets</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>&lt;!--  --&gt;</pre><span class="code-row-note">HTML comment</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>/*  */</pre><span class="code-row-note">CSS comment</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>class=""</pre><span class="code-row-note">HTML class attribute</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>.example {
+}</pre><span class="code-row-note">CSS class selector</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;p class="info"&gt;This is information about sharks&lt;/p&gt;
+.info {
+  font-family: courier;
+  background-color: lightblue;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: ADVANCED CSS ==================== -->
+  <section id="sec3" class="section-panel">
+    <div class="section-banner">Section 3: Advanced CSS</div>
+    <div class="grid">
+      <!-- Hexadecimal values (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Hexadecimal Values</h3>
+          <span class="badge">Hex Codes</span>
+        </div>
+        <p class="desc">Also known as a hex code. Value for a color.</p>
+        <div class="resource-row">
+          <a class="res-link" href="https://htmlcolorcodes.com/color-picker/" target="_blank">Open Color Picker</a>
+          <a class="res-link" href="https://coolors.co/" target="_blank">Open Coolors</a>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>Common Hex Codes</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>#000000</pre><span class="code-row-note">Black</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>#FFFFFF</pre><span class="code-row-note">White</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>h2 {
+  color: #F54927;
+}</pre>
+        </div>
+      </div>
+
+      <!-- Margin & Padding (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Margin &amp; Padding</h3>
+          <span class="badge">Box Spacing</span>
+        </div>
+        <p class="desc"><strong>Margin:</strong> Space around the outside of the element. <strong>Padding:</strong> Space between content and border (creates an inner buffer).</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Margin &amp; Padding Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>margin: px;</pre><span class="code-row-note">All 4 outer sides</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>margin-top: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>margin-right: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>margin-bottom: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>margin-left: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>padding: px;</pre><span class="code-row-note">All 4 inner sides</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>padding-top: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>padding-right: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>padding-bottom: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>padding-left: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>body { padding: 20px; }
+.intro { margin-left: 10px; margin-right: 10px; }</pre>
+        </div>
+      </div>
+
+      <!-- Pseudo Selectors -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Pseudo Selectors (:hover)</h3>
+          <span class="badge">Interactive</span>
+        </div>
+        <p class="desc">Styling elements that show up when a user interacts with (hovers over) the website.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>:hover {
+}</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>h1 { background-color: blue; }
+h1:hover {
+  background-color: black;
+  color: blue;
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview — Hover Your Mouse Over the Box</span>
+          <div class="demo-hover-h1">Hover over me!</div>
+        </div>
+      </div>
+
+      <!-- Opacity -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Opacity</h3>
+          <span class="badge">Transparency</span>
+        </div>
+        <p class="desc">Controls transparency from <code>0</code> (completely transparent) to <code>1</code> (completely solid).</p>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>opacity: ;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>img {
+  opacity: 0.9;
+}</pre>
+        </div>
+      </div>
+
+      <!-- Div Tags -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Div Tags</h3>
+          <span class="badge">&lt;div&gt;</span>
+        </div>
+        <p class="desc">A generic tag used as a container to group elements together.</p>
+        <div class="rule-alert"><strong>RULE:</strong> YOU HAVE TO USE A CLASS EVERY SINGLE TIME.</div>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>&lt;div class=""&gt;
+&lt;/div&gt;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;div class="intro"&gt;
+  &lt;h1&gt;Welcome to my website&lt;/h1&gt;
+  &lt;p&gt;This is a paragraph tag&lt;/p&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Button Design (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Button Design</h3>
+          <span class="badge">Links as Buttons</span>
+        </div>
+        <p class="desc">Make <code>&lt;a&gt;</code> tags look like buttons. <strong>Cursor options:</strong> <code>default</code>, <code>pointer</code>, <code>crosshair</code>, <code>move</code>, <code>text</code>, <code>wait</code>, <code>help</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Button Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>text-decoration: none;</pre><span class="code-row-note">Removes link underline</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>display: inline-block;</pre><span class="code-row-note">Allows padding/width on links</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>cursor: ;</pre><span class="code-row-note">Mouse pointer style</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>.button {
+  background-color: red;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview</span>
+          <a href="javascript:void(0)" class="demo-btn">Styled Link Button</a>
+        </div>
+      </div>
+
+      <!-- List Styles -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>List Styles</h3>
+          <span class="badge">list-style</span>
+        </div>
+        <p class="desc"><strong>Unordered:</strong> <code>circle</code>, <code>square</code>. <strong>Ordered:</strong> <code>upper-roman</code>, <code>upper-alpha</code>, <code>lower-roman</code>, <code>lower-alpha</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Code Template</span><button class="copy-btn" onclick="copyCode(this)">Copy Template</button></div>
+          <pre>list-style: ;</pre>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>ul { list-style: circle; }
+ol { list-style: upper-roman; }</pre>
+        </div>
+      </div>
+
+      <!-- CSS Icons (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>CSS Icons</h3>
+          <span class="badge">Material Icons</span>
+        </div>
+        <p class="desc">Put the icon name between tags (use an underscore <code>_</code> between multiple words). <a href="https://fonts.google.com/icons" target="_blank" style="color: var(--accent);">Browse Icons &rarr;</a></p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Icon Snippets</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><span class="code-row-note">1. Goes inside &lt;head&gt;</span><pre>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><span class="code-row-note">2. Goes inside &lt;body&gt;</span><pre>&lt;i class="material-icons"&gt;&lt;/i&gt;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>&lt;i class="material-icons"&gt;icon_name&lt;/i&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Borders (Individual Copy) -->
+      <div class="card searchable">
+        <div class="card-header">
+          <h3>Borders</h3>
+          <span class="badge">border</span>
+        </div>
+        <p class="desc"><strong>Widths:</strong> <code>px</code>, <code>thin</code>, <code>medium</code>, <code>thick</code>. <strong>Styles:</strong> <code>none</code>, <code>solid</code>, <code>dotted</code>, <code>groove</code>, <code>ridge</code>, <code>dashed</code>, <code>inset</code>, <code>outset</code>, <code>double</code>.</p>
+        <div class="code-block">
+          <div class="code-label"><span>Individual Border Properties</span></div>
+          <div class="code-list">
+            <div class="code-row"><div class="code-row-left"><pre>border-width: px;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>border-style: ;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>border-color: ;</pre></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+            <div class="code-row"><div class="code-row-left"><pre>border: ;</pre><span class="code-row-note">Shorthand: width | style | color</span></div><button class="copy-btn" onclick="copyRow(this)">Copy</button></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <span class="example-label">Example</span>
+          <pre>img {
+  border: 25px groove #12398f;
+}</pre>
+        </div>
+        <div class="live-demo">
+          <span class="live-demo-label">Live Preview</span>
+          <div style="border: 10px groove #12398f; padding: 6px; text-align: center; font-weight: bold;">Groove Border (#12398f)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COLORS & FONTS ==================== -->
+  <section id="colorsFonts" class="section-panel">
+    <div class="section-banner">Colors &amp; Fonts Bank</div>
+    <h2 style="margin-top: 0; font-size: 1.15rem; color: var(--accent);">Named CSS Colors <span style="font-size: 0.8rem; color: var(--muted); font-weight: normal;">(Click any color card to copy its name)</span></h2>
+    <div class="swatch-grid" id="colorGrid"></div>
+
+    <h2 style="margin-top: 28px; font-size: 1.15rem; color: var(--accent);">CSS Fonts <span style="font-size: 0.8rem; color: var(--muted); font-weight: normal;">(Click any font card to copy its name; Alternates are browser-dependent)</span></h2>
+    <div class="font-grid" id="fontGrid"></div>
+  </section>
+
+  <!-- ==================== VOCAB & SHORTCUTS ==================== -->
+  <section id="vocab" class="section-panel">
+    <div class="section-banner">Vocabulary &amp; Shortcuts</div>
+    <div class="shortcuts-bar">
+      <div class="shortcut-pill">Highlight All Code: <kbd>Ctrl</kbd> + <kbd>A</kbd></div>
+      <div class="shortcut-pill">Indent Code: <kbd>Shift</kbd> + <kbd>Tab</kbd></div>
+      <div class="shortcut-pill">Toggle Comment: <kbd>Ctrl</kbd> + <kbd>?</kbd></div>
+    </div>
+
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th style="width: 18%;">Term</th>
+          <th style="width: 54%;">Definition</th>
+          <th style="width: 28%;">Example</th>
+        </tr>
+      </thead>
+      <tbody id="vocabBody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- Floating Live Sandbox -->
+<button class="sandbox-toggle" onclick="toggleSandbox()">
+  <span class="material-icons" style="font-size: 18px;">play_circle</span> Try Code Sandbox
+</button>
+<div class="sandbox-drawer" id="sandboxDrawer">
+  <div class="sandbox-head">
+    <span>Live HTML &amp; CSS Test Box (Type or paste code on the left)</span>
+    <button onclick="toggleSandbox()" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:1.1rem;">&times;</button>
+  </div>
+  <div class="sandbox-body">
+    <textarea id="sandboxInput" oninput="runSandbox()">&lt;style&gt;
+  h1 {
+    background-color: blue;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  h1:hover {
+    background-color: black;
+    color: blue;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;Hover over me!&lt;/h1&gt;
+&lt;p&gt;Edit this code to test tags!&lt;/p&gt;</textarea>
+    <iframe id="sandboxOutput"></iframe>
+  </div>
+</div>
+
+<script>
+  // Data from Reference Sheet
+  const colors = [
+    "red","orange","yellow","green","blue","purple","pink","gray","brown","magenta","turquoise","coral","lime","aqua","hotpink","lavender",
+    "silver","maroon","olive","teal","navy","fuchsia","indigo","aquamarine","blueviolet","chartreuse","crimson","cyan","darkcyan","darkorange","darkorchid","darkred",
+    "darkturquoise","deeppink","firebrick","dodgerblue","forestgreen","greenyellow","indianred","lawngreen","midnightblue","palegreen","rebeccapurple","saddlebrown","seagreen","sienna","tan","tomato"
+  ];
+
+  const fonts = [
+    { name: "arial", alt: false },
+    { name: "impact", alt: false },
+    { name: "courier", alt: false },
+    { name: "helvetica", alt: false },
+    { name: "monospace", alt: false },
+    { name: "cursive", alt: true },
+    { name: "fantasy", alt: true },
+    { name: "tahoma", alt: true },
+    { name: "american typewriter", alt: true },
+    { name: "apple chancery", alt: true },
+    { name: "bradley hand", alt: true },
+    { name: "brush script mt", alt: true },
+    { name: "snell roundhand", alt: true },
+    { name: "luminari", alt: true },
+    { name: "chalkduster", alt: true },
+    { name: "marker felt", alt: true },
+    { name: "trattatello", alt: true }
+  ];
+
+  const vocabList = [
+    { term: "HTML", def: "Hyper Text Markup Language. The language that creates website content.", ex: "" },
+    { term: "CSS", def: "Cascading Style Sheets. Describes how HTML elements are displayed on a web page.", ex: "" },
+    { term: "Tags", def: "A building block of HTML that determines what goes on the page. The first tag in a pair is the start tag, while the second tag is the closing tag.", ex: "<p> </p>  <h1> </h1>" },
+    { term: "tagName", def: "A word that defines how the element is used and displayed. The tagName includes the letters, words, or phrases found between the symbols <> in a tag.", ex: "<h1> <h2> <p> <ol> <ul>" },
+    { term: "Opening tag", def: "The beginning tag of an element, written inside <>.", ex: "<h1>" },
+    { term: "Closing tag", def: "The end tag of an HTML element. Written like an opening tag, but with / before the tagName.", ex: "</h1>" },
+    { term: "Hierarchy", def: "A system of elements ranked one above another by order of importance. This helps determine order and organization of elements on a web page.", ex: "" },
+    { term: "Attribute", def: "Additional information about an element, including its characteristics, behavior, and appearance on a page. Usually made up of a name and a value, like name=\"value\".", ex: "href=\"\" target=\"\" src=\"\" alt=\"\" class=\"\"" },
+    { term: "Property", def: "Attributes that help define something.", ex: "Color, font, and size are all properties." },
+    { term: "Value", def: "The information inside a property.", ex: "color:green; (green is the value)" },
+    { term: "Metadata", def: "Data that gives information about other data.", ex: "" },
+    { term: "Indenting", def: "Programmers use the tab key to indent lines of code to make the code easier to read and understand. Child elements are indented underneath parent elements.", ex: "" },
+    { term: "Child element", def: "A piece of code that is between the opening and closing tag of its parent and is often indented.", ex: "" },
+    { term: "Parent element", def: "A chunk of code that has tags between its opening and closing tags that are dependent on it.", ex: "" },
+    { term: "Nesting", def: "To put HTML elements within other elements of the same type in the proper order. Each time you nest a child HTML element inside a parent HTML element you indent that child code.", ex: "" }
+  ];
+
+  // Populate Colors
+  const colorGrid = document.getElementById('colorGrid');
+  colors.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'swatch searchable';
+    div.onclick = () => copyText(c, div.querySelector('.copy-hint'), 'Copy');
+    div.innerHTML = `
+      <div class="swatch-color" style="background:${c};"></div>
+      <div class="swatch-name"><span>${c}</span><span class="copy-hint" style="font-size:0.7rem;color:#38bdf8;">Copy</span></div>
+    `;
+    colorGrid.appendChild(div);
+  });
+
+  // Populate Fonts
+  const fontGrid = document.getElementById('fontGrid');
+  fonts.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'font-card searchable';
+    div.onclick = () => copyText(f.name, div.querySelector('.copy-hint'), 'Copy');
+    div.innerHTML = `
+      <div>
+        <div style="font-family: '${f.name}', sans-serif; font-size: 1.05rem; color: #fff;">${f.name}</div>
+        ${f.alt ? '<span style="font-size:0.68rem; color:#94a3b8;">Alternate (browser dependent)</span>' : '<span style="font-size:0.68rem; color:#34d399;">Standard Web Font</span>'}
+      </div>
+      <span class="copy-hint" style="font-size:0.75rem; color:#38bdf8; font-weight:600;">Copy</span>
+    `;
+    fontGrid.appendChild(div);
+  });
+
+  // Populate Vocab
+  const vocabBody = document.getElementById('vocabBody');
+  vocabList.forEach(v => {
+    const tr = document.createElement('tr');
+    tr.className = 'searchable';
+    const escapedEx = v.ex ? `<code>${v.ex.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>` : '—';
+    tr.innerHTML = `
+      <td class="vocab-term">${v.term}</td>
+      <td>${v.def}</td>
+      <td class="vocab-ex">${escapedEx}</td>
+    `;
+    vocabBody.appendChild(tr);
+  });
+
+  // Tab Switching
+  function switchTab(id, btn) {
+    document.getElementById('searchInput').value = '';
+    document.body.classList.remove('searching');
+    document.querySelectorAll('.searchable').forEach(el => el.style.display = '');
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Copy Helpers (Sandboxed Iframe Compatible)
+  function copyCode(btn) {
+    const codeText = btn.closest('.code-block').querySelector('pre').innerText;
+    copyText(codeText, btn, btn.innerText);
+  }
+
+  function copyRow(btn) {
+    const codeText = btn.closest('.code-row').querySelector('pre').innerText;
+    copyText(codeText, btn, btn.innerText);
+  }
+
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showFeedback(labelEl, defaultText, success) {
+    if (success) {
+      labelEl.innerText = 'Copied!';
+      if (labelEl.tagName === 'BUTTON') {
+        labelEl.style.background = '#10b981';
+        labelEl.style.color = '#0f172a';
+      } else {
+        labelEl.style.color = '#34d399';
+      }
+    } else {
+      labelEl.innerText = 'Press Ctrl+C';
+      if (labelEl.tagName === 'BUTTON') {
+        labelEl.style.background = '#f59e0b';
+        labelEl.style.color = '#0f172a';
+      } else {
+        labelEl.style.color = '#f59e0b';
+      }
+    }
+    setTimeout(() => {
+      labelEl.innerText = defaultText;
+      labelEl.style.background = '';
+      labelEl.style.color = '';
+    }, 1500);
+  }
+
+  function copyText(text, labelEl, defaultText) {
+    // Try synchronous execCommand first (works inside Google Sites sandboxed iframes)
+    if (legacyCopy(text)) {
+      showFeedback(labelEl, defaultText, true);
+      return;
+    }
+    // Fallback to async Clipboard API if available
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showFeedback(labelEl, defaultText, true),
+        () => showFeedback(labelEl, defaultText, false)
+      );
+    } else {
+      showFeedback(labelEl, defaultText, false);
+    }
+  }
+
+  // Live Search Filter
+  function filterAll() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    if (!q) {
+      document.body.classList.remove('searching');
+      document.querySelectorAll('.searchable').forEach(el => el.style.display = '');
+      return;
+    }
+    document.body.classList.add('searching');
+    document.querySelectorAll('.searchable').forEach(el => {
+      const match = el.innerText.toLowerCase().includes(q);
+      el.style.display = match ? '' : 'none';
+    });
+  }
+
+  // Sandbox Drawer
+  function toggleSandbox() {
+    const drawer = document.getElementById('sandboxDrawer');
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) runSandbox();
+  }
+
+  function runSandbox() {
+    const code = document.getElementById('sandboxInput').value;
+    document.getElementById('sandboxOutput').srcdoc = code;
+  }
+</script>
+</body>
+</html>
